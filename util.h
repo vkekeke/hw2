@@ -13,20 +13,40 @@
 template <typename T>
 std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 {
+    std::set<T> sIntersection;
 
+    typename std::set<T>::iterator it1 = s1.begin();
+    typename std::set<T>::iterator it2 = s2.begin();
 
+    // comparing elements in the set
+    while( it1 != s1.end() && it2 != s2.end() ) {
+        if( *it1 < *it2 ) { // *it1 element is less in order than *it2 element, update it1
+            it1++;
+        } else if( *it2 < *it1 ) {  // *it1 element is less in order than *it2 element, update it2
+            it2++;
+        } else { // two elements are the same, update the set intersection
+            sIntersection.insert( *it1 );
+            it1++;
+            it2++;
+        }
 
-
-
+    }
+    return sIntersection;
 }
 template <typename T>
 std::set<T> setUnion(std::set<T>& s1, std::set<T>& s2)
 {
+    std::set<T> sUnion;
 
+    // add every element in two sets to set union
+    for(typename std::set<T>::iterator it1 = s1.begin(); it1 != s1.end(); it1++) {
+        sUnion.insert(*it1);
+    }
+    for(typename std::set<T>::iterator it2 = s2.begin(); it2 != s2.end(); it2++) {
+        sUnion.insert(*it2);
+    }
 
-
-
-
+    return sUnion;
 }
 
 /***********************************************/

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/fuwenwei/Desktop/CSCI-104/csci104/homework/hw2",
+      "program": "/Users/fuwenwei/Desktop/CSCI-104/csci104/homework/hw2/build/Debug/outDebug"
+    }
+  ]
+}

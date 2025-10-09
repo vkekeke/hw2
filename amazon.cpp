@@ -5,10 +5,12 @@
 #include <vector>
 #include <iomanip>
 #include <algorithm>
+#include <map>
 #include "product.h"
 #include "db_parser.h"
 #include "product_parser.h"
 #include "util.h"
+#include "mydatastore.h"
 
 using namespace std;
 struct ProdNameSorter {
@@ -29,7 +31,7 @@ int main(int argc, char* argv[])
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
-    DataStore ds;
+    MyDataStore ds;
 
 
 
@@ -62,6 +64,7 @@ int main(int argc, char* argv[])
     cout << "====================================" << endl;
 
     vector<Product*> hits;
+    map<string, vector<Product*>> cart;
     bool done = false;
     while(!done) {
         cout << "\nEnter command: " << endl;
@@ -100,7 +103,55 @@ int main(int argc, char* argv[])
                 done = true;
             }
 	    /* Add support for other commands here */
-
+            else if ( cmd == "ADD") {
+                string usrName;
+                int idx;
+                if(ss >> usrName) {
+                    usrName = convToLower(usrName); // case insensitive
+                    if(ss >> idx) {
+                        cart[usrName].push_back(hits[idx]); // add slected product to cart
+                    }
+                }
+                displayProducts(hits);
+            }
+            else if( cmd == "VIEWCART") {
+                string userName;
+                map<string, vector<Product*>>::iterator it = cart.end();
+                if(ss >> userName) {
+                    userName = convToLower(userName);
+                    it = cart.find(userName);
+                }
+                if(it == cart.end()) {  // invalid username
+                    cout << "Invalid username" << endl;
+                } else {    // valid username
+                    vector<Product*> usrCart = it->second;
+                    for(size_t i=0; i < usrCart.size(); i++) {  // display whole user cart
+                        cout << i+1 << " " << usrCart[i]->displayString() << endl;
+                    }
+                }
+            }
+            else if( cmd == "BUYCART") {
+                string usrName;
+                map<string, vector<Product*>>::iterator it = cart.end();
+                if(ss >> usrName) {
+                    usrName = convToLower(usrName);
+                    it = cart.find(usrName);
+                }
+                if(it == cart.end()) {  // invalid username
+                    cout << "Invalid username" << endl;
+                } else {    // valid username
+                    vector<Product*>* usrCart = &(it->second);
+                    User* usr = ds.getUser(usrName);    // get user ptr
+                    for(size_t i=0; i < usrCart->size(); i++) {
+                        Product* prod = (*usrCart)[i];
+                        if((prod->getQty() > 0) && (usr->getBalance() >= prod->getPrice())) { // in stock and enough balance
+                            usr->deductAmount(prod->getPrice());    // deduct balance
+                            prod->subtractQty(1);   // reduce product quantity
+                            usrCart->erase(usrCart->begin() + i); // remove product from the cart
+                        }
+                    }
+                }
+            }
 
 
 

@@ -15,16 +15,29 @@ std::string convToLower(std::string src)
     to a set of words based on the criteria given in the assignment **/
 std::set<std::string> parseStringToWords(string rawWords)
 {
+    std::set<std::string> keywords;
+    std::string currentWord = "";
 
+    // convert all characters to lower case
+    rawWords = convToLower(rawWords);
 
-
-
-
-
-
-
-
-
+    // parsing
+    for(size_t i=0; i < rawWords.size(); i++) {
+        char c = rawWords[i];
+        if( c >= 'a' && c <= 'z' ) {    // current character is a letter
+            currentWord += c;
+        } else {    // current character isn't a letter
+            if( currentWord.size() >= 2 ) {
+                keywords.insert( currentWord );
+            }
+            currentWord = "";
+        }
+    }
+    if( currentWord.size() >= 2 ) {
+        keywords.insert( currentWord );
+    }
+    
+    return keywords;
 }
 
 /**************************************************
