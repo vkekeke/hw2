@@ -81,7 +81,7 @@ void MyDataStore::dump(std::ostream& ofile) {
     for(std::map<std::string, Product*>::iterator it=product_.begin(); it != product_.end(); it++) {
         (it->second)->dump(ofile);
     }
-    ofile << "</prudcts>\n";
+    ofile << "</products>\n";
 
     // dump users
     ofile << "<users>\n";
