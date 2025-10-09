@@ -109,7 +109,7 @@ int main(int argc, char* argv[])
                 if(ss >> usrName) {
                     usrName = convToLower(usrName); // case insensitive
                     if(ss >> idx) {
-                        cart[usrName].push_back(hits[idx]); // add slected product to cart
+                        cart[usrName].push_back(hits[idx-1]); // add slected product to cart
                     }
                 }
                 displayProducts(hits);
@@ -126,7 +126,7 @@ int main(int argc, char* argv[])
                 } else {    // valid username
                     vector<Product*> usrCart = it->second;
                     for(size_t i=0; i < usrCart.size(); i++) {  // display whole user cart
-                        cout << i+1 << " " << usrCart[i]->displayString() << endl;
+                        cout << "Item 1\n" << usrCart[i]->displayString() << endl;
                     }
                 }
             }

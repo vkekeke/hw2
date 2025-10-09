@@ -2,6 +2,7 @@
 #include <string>
 #include <set>
 #include <map>
+#include <iomanip>
 
 #include "mydatastore.h"
 #include "util.h"
@@ -12,14 +13,19 @@
 
 MyDataStore::~MyDataStore()
 {
-
+    for(std::map<std::string, Product*>::iterator it=product_.begin(); it != product_.end(); it++) {
+        delete it->second;
+    }
+    for(std::map<std::string, User*>::iterator it=user_.begin(); it != user_.end(); it++) {
+        delete it->second;
+    }
 }
 
 void MyDataStore::addProduct(Product* p)
 {
     if(p != nullptr) {
         // pushback p into the database
-        product_[convToLower(p->getName())] = p;
+        product_[p->getName()] = p;
 
         // add p into the keyword map
         std::set<std::string> pKeywords = p->keywords();
@@ -86,6 +92,7 @@ void MyDataStore::dump(std::ostream& ofile) {
     // dump users
     ofile << "<users>\n";
     for(std::map<std::string, User*>::iterator it=user_.begin(); it != user_.end(); it++) {
+        ofile << std::fixed << std::setprecision(2);
         (it->second)->dump(ofile);
     }
     ofile << "</users>";
